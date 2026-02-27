@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness BMI Calculator</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    width: 350px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #11998e;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 2px solid #38ef7d;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #11998e;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#category {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Category Colors */
+.normal {
+    color: #2ecc71;
+}
+
+.underweight {
+    color: #3498db;
+}
+
+.overweight {
+    color: #f39c12;
+}
+
+.obese {
+    color: #e74c3c;
+}
+
+.bmi-scale {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💪 Fitness BMI Calculator</h2>
+
+    <input type="number" id="height" placeholder="Height (cm)">
+    <input type="number" id="weight" placeholder="Weight (kg)">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <p id="result"></p>
+    <p id="category"></p>
+
+    <div class="bmi-scale">
+        Underweight: < 18.5 <br>
+        Normal: 18.5 – 24.9 <br>
+        Overweight: 25 – 29.9 <br>
+        Obese: 30+
+    </div>
+</div>
+
+<script>
+function calculateBMI() {
+    let height = document.getElementById("height").value / 100;
+    let weight = document.getElementById("weight").value;
+    let result = document.getElementById("result");
+    let category = document.getElementById("category");
+
+    if(height > 0 && weight > 0){
+        let bmi = (weight / (height * height)).toFixed(2);
+        result.innerText = "Your BMI is: " + bmi;
+
+        category.className = ""; // reset classes
+
+        if (bmi < 18.5) {
+            category.innerText = "Underweight";
+            category.classList.add("underweight");
+        } 
+        else if (bmi >= 18.5 && bmi < 24.9) {
+            category.innerText = "Normal Weight";
+            category.classList.add("normal");
+        } 
+        else if (bmi >= 25 && bmi < 29.9) {
+            category.innerText = "Overweight";
+            category.classList.add("overweight");
+        } 
+        else {
+            category.innerText = "Obese";
+            category.classList.add("obese");
+        }
+
+    } else {
+        result.innerText = "Please enter valid height and weight!";
+        category.innerText = "";
+    }
+}
+</script>
+
+</body>
+</html>
